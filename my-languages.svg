@@ -28,7 +28,7 @@
   <line x1="25" y1="80" x2="505" y2="80" stroke="#29292e" stroke-width="1" />
 
   <g transform="translate(25, 100)">
-    <rect x="0" y="0" width="230.59648216272276" height="12" fill="#3178c6" rx="6" ry="6"  /><rect x="230.59648216272276" y="0" width="159.11540859662023" height="12" fill="#f1e05a"   /><rect x="230.59648216272276" y="0" width="4" height="12" fill="#f1e05a" /><rect x="389.71189075934296" y="0" width="43.80028882547454" height="12" fill="#3572A5"   /><rect x="389.71189075934296" y="0" width="4" height="12" fill="#3572A5" /><rect x="433.5121795848175" y="0" width="33.97120591760941" height="12" fill="#e34c26"   /><rect x="433.5121795848175" y="0" width="4" height="12" fill="#e34c26" /><rect x="467.4833855024269" y="0" width="12.51661449757304" height="12" fill="#b07219"  rx="6" ry="6" /><rect x="467.4833855024269" y="0" width="4" height="12" fill="#b07219" />
+    <rect x="0" y="0" width="230.25448786652848" height="12" fill="#3178c6" rx="6" ry="6"  /><rect x="230.25448786652848" y="0" width="159.6575608077015" height="12" fill="#f1e05a"   /><rect x="230.25448786652848" y="0" width="4" height="12" fill="#f1e05a" /><rect x="389.91204867422994" y="0" width="43.70318883571414" height="12" fill="#3572A5"   /><rect x="389.91204867422994" y="0" width="4" height="12" fill="#3572A5" /><rect x="433.61523750994405" y="0" width="33.89589582639308" height="12" fill="#e34c26"   /><rect x="433.61523750994405" y="0" width="4" height="12" fill="#e34c26" /><rect x="467.51113333633714" y="0" width="12.488866663662813" height="12" fill="#b07219"  rx="6" ry="6" /><rect x="467.51113333633714" y="0" width="4" height="12" fill="#b07219" />
   </g>
 
   <g transform="translate(25, 135)">
@@ -42,7 +42,7 @@
       <g transform="translate(250, 0)">
         <circle cx="5" cy="5" r="5" fill="#f1e05a" />
         <text x="18" y="9" class="label">JavaScript</text>
-        <text x="160" y="9" class="value">33.1%</text>
+        <text x="160" y="9" class="value">33.3%</text>
       </g>
     
       <g transform="translate(0, 28)">
