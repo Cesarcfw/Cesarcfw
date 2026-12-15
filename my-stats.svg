@@ -32,14 +32,14 @@
     <g transform="translate(0, 0)">
       <text x="0" y="0" class="icon">🔥</text>
       <text x="25" y="-3" class="label">Commits (Ano):</text>
-      <text x="145" y="-3" class="value">549</text>
-      <text x="195" y="-4" class="subtitle">(203 pub / 346 priv)</text>
+      <text x="145" y="-3" class="value">551</text>
+      <text x="195" y="-4" class="subtitle">(203 pub / 348 priv)</text>
     </g>
     <g transform="translate(0, 30)">
       <text x="0" y="0" class="icon">📁</text>
       <text x="25" y="-3" class="label">Repositórios:</text>
-      <text x="145" y="-3" class="value">18</text>
-      <text x="195" y="-4" class="subtitle">(10 pub / 8 priv)</text>
+      <text x="145" y="-3" class="value">19</text>
+      <text x="195" y="-4" class="subtitle">(10 pub / 9 priv)</text>
     </g>
     <g transform="translate(0, 60)">
       <text x="0" y="0" class="icon">🔀</text>
@@ -68,7 +68,7 @@
     <g transform="translate(0, 60)">
       <text x="0" y="0" class="icon">👥</text>
       <text x="25" y="-3" class="label">Seguidores:</text>
-      <text x="110" y="-3" class="value">23</text>
+      <text x="110" y="-3" class="value">22</text>
     </g>
   </g>
   
