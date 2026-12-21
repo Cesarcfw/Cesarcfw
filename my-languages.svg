@@ -28,7 +28,7 @@
   <line x1="25" y1="80" x2="505" y2="80" stroke="#29292e" stroke-width="1" />
 
   <g transform="translate(25, 100)">
-    <rect x="0" y="0" width="232.46441434204033" height="12" fill="#3178c6" rx="6" ry="6"  /><rect x="232.46441434204033" y="0" width="158.35317068176874" height="12" fill="#f1e05a"   /><rect x="232.46441434204033" y="0" width="4" height="12" fill="#f1e05a" /><rect x="390.8175850238091" y="0" width="44.25051506960727" height="12" fill="#3572A5"   /><rect x="390.8175850238091" y="0" width="4" height="12" fill="#3572A5" /><rect x="435.0681000934164" y="0" width="32.91173221214754" height="12" fill="#e34c26"   /><rect x="435.0681000934164" y="0" width="4" height="12" fill="#e34c26" /><rect x="467.97983230556395" y="0" width="12.020167694436111" height="12" fill="#b07219"  rx="6" ry="6" /><rect x="467.97983230556395" y="0" width="4" height="12" fill="#b07219" />
+    <rect x="0" y="0" width="232.39666215097063" height="12" fill="#3178c6" rx="6" ry="6"  /><rect x="232.39666215097063" y="0" width="158.46575762969658" height="12" fill="#f1e05a"   /><rect x="232.39666215097063" y="0" width="4" height="12" fill="#f1e05a" /><rect x="390.8624197806672" y="0" width="44.22826896778862" height="12" fill="#3572A5"   /><rect x="390.8624197806672" y="0" width="4" height="12" fill="#3572A5" /><rect x="435.0906887484558" y="0" width="32.89518646698124" height="12" fill="#e34c26"   /><rect x="435.0906887484558" y="0" width="4" height="12" fill="#e34c26" /><rect x="467.98587521543703" y="0" width="12.014124784562929" height="12" fill="#b07219"  rx="6" ry="6" /><rect x="467.98587521543703" y="0" width="4" height="12" fill="#b07219" />
   </g>
 
   <g transform="translate(25, 135)">
