@@ -2,19 +2,26 @@
 export const palette = {
  dark: {
    surface:'#14171D', panel:'#0F151D', border:'#364353', text:'#E2E6EE', muted:'#A9B4C6', primary:'#A0CAFE', accent:'#EEBF6B', rail:'#C7C7B9', tie:'#5D4837', trackBed:'#514B39', ballast:'#8C7757',
-   winter:['#353D44','#4B788C','#588EAC','#79B8D6','#ACD9EE'],
-   spring:['#423740','#796D83','#A56890','#D284AB','#F3B5D0'],
-   summer:['#353F38','#4D8044','#69A552','#86C76D','#B4E79C'],
-   autumn:['#433C34','#97703F','#B68B48','#DDA352','#F3D08A']
+   winter:['#384B59','#4B788C','#588EAC','#79B8D6','#ACD9EE'],
+   spring:['#55404D','#796D83','#A56890','#D284AB','#F3B5D0'],
+   summer:['#3F5342','#4D8044','#69A552','#86C76D','#B4E79C'],
+   autumn:['#55483A','#97703F','#B68B48','#DDA352','#F3D08A']
  },
  light: {
    surface:'#F8FAFD', panel:'#EDF2F9', border:'#B6C2D4', text:'#161B22', muted:'#4A5568', primary:'#0F426F', accent:'#9C5B10', rail:'#5B6263', tie:'#79583C', trackBed:'#C3AD81', ballast:'#D3C098',
-   winter:['#D2D9E0','#B8D8E9','#84B6D7','#4887B1','#245B89'],
-   spring:['#DED2DA','#EFC2D5','#E799BC','#CB6497','#A43F76'],
-   summer:['#D2DCD2','#A4CB88','#7DBD75','#4B975F','#246B42'],
-   autumn:['#DFD7CE','#F0D0A5','#E9AD6C','#C7813B','#995A25']
+   winter:['#C7D5E1','#B8D8E9','#84B6D7','#4887B1','#245B89'],
+   spring:['#E5CCD9','#EFC2D5','#E799BC','#CB6497','#A43F76'],
+   summer:['#C6DAC3','#A4CB88','#7DBD75','#4B975F','#246B42'],
+   autumn:['#E7D6BC','#F0D0A5','#E9AD6C','#C7813B','#995A25']
  }
 };
+export const seasonalScenery = {
+  winter:{field:['snow','snow-pine','snow-lantern','snowman','kadomatsu','dead-tree','rocks','pond'],track:['snow-pine','snow-lantern','dead-tree','kadomatsu']},
+  spring:{field:['tree','garden','hanami-lantern','hanami-picnic','sakura-petals','shrub','pond','dead-scrub'],track:['tree','hanami-lantern','sakura-petals']},
+  summer:{field:['oak','shrub','crops','pond','matsuri-stall','matsuri-lantern','uchiwa','furin','garden'],track:['tree','matsuri-lantern','furin']},
+  autumn:{field:['tree','crops','shrub','rocks','tsukimi','harvest','autumn-torii','maple-leaves'],track:['tree','autumn-torii','maple-leaves']}
+};
+
 const shape = (x,y,w,h,fill) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`;
 const path = (d,fill) => `<path d="${d}" fill="${fill}"/>`;
 const sprite = (id,body,size=19) => `<symbol id="${id}" viewBox="0 0 ${size} ${size}" overflow="hidden"><g shape-rendering="crispEdges">${body}</g></symbol>`;
@@ -78,7 +85,58 @@ function groundSymbols() {
     ...[4,8,12].flatMap(x=>[shape(x,6,2,7,'#666666'),shape(x,7,1,1,'#B1B1B1'),shape(x+1,11,1,1,'#B1B1B1')]),
     shape(2,14,15,1,'#5D5D5D')
   ].join(''));
-  return textures+crops+pond+garden+rocks+shrub+snow+oak+deadTree+deadScrub+deadField;
+  return textures+crops+pond+garden+rocks+shrub+snow+oak+deadTree+deadScrub+deadField+festivalSymbols();
+}
+
+function festivalSymbols() {
+  const pine=sprite('snow-pine',[
+    shape(8,12,3,5,'#80684C'),path('M9 1H10V4H12V6H14V9H17V12H15V15H4V13H2V11H5V8H7V5H9Z','#476D68'),
+    path('M9 1H10V4H12V6H7V5H9Z','#E9F4F2'),path('M7 8H12V9H14V11H9V10H5V9H7Z','#C9E4E0'),shape(4,13,11,2,'#A5CED0')
+  ].join(''));
+  const snowman=sprite('snowman',[
+    path('M6 9H13V10H15V13H16V15H14V17H5V16H3V13H5V11H6Z','#D7E7E8'),path('M7 3H12V4H14V7H13V9H6V8H5V5H6Z','#F2F5EF'),shape(6,2,7,2,'#414C57'),shape(8,0,4,3,'#40515C'),shape(7,5,1,1,'#2D373D'),shape(11,5,1,1,'#2D373D'),shape(9,7,3,1,'#CF824E'),shape(5,9,9,2,'#C56B67'),shape(12,10,2,4,'#A65352'),shape(8,13,1,1,'#7E9296')
+  ].join(''));
+  const snowLantern=sprite('snow-lantern',[
+    shape(5,15,9,2,'#77898D'),shape(7,13,5,2,'#ABBEC0'),shape(8,9,3,5,'#8A969A'),shape(5,7,9,3,'#5F797E'),shape(6,5,7,4,'#EEC283'),shape(8,5,1,4,'#677D82'),path('M4 4H6V2H8V1H11V2H13V4H15V6H4Z','#DCE9E8'),shape(4,6,11,1,'#708B8D'),shape(3,16,13,1,'#D6E4E5')
+  ].join(''));
+  const kadomatsu=sprite('kadomatsu',[
+    path('M2 12H4V8H6V11H8V4H10V1H12V10H14V5H16V12H17V15H2Z','#638665'),shape(8,3,2,10,'#9CB873'),shape(10,1,2,12,'#759B5F'),shape(14,5,2,7,'#C5C88A'),shape(8,3,2,1,'#E9D9A9'),shape(10,1,2,1,'#EEE2BC'),shape(14,5,2,1,'#E7D6A0'),shape(5,12,10,5,'#9B7850'),shape(5,13,10,1,'#DCB56F'),shape(5,15,10,1,'#D4A764'),shape(3,11,3,2,'#C46C63'),shape(13,11,3,2,'#D4786C')
+  ].join(''));
+  const hanamiLantern=sprite('hanami-lantern',[
+    shape(2,2,1,15,'#8A5B49'),shape(16,2,1,15,'#8A5B49'),path('M3 3H6V4H13V3H16V4H13V5H6V4H3Z','#B28D72'),...[[5,5],[11,5]].flatMap(([x,y])=>[shape(x,y,4,1,'#A36169'),shape(x,y+1,4,4,'#EBA8BD'),shape(x+1,y+2,2,2,'#F8DAD4'),shape(x,y+5,4,1,'#AD6F77'),shape(x+1,y+6,2,1,'#C8947F')]),shape(2,16,3,1,'#B79A80'),shape(15,16,3,1,'#B79A80')
+  ].join(''));
+  const hanamiPicnic=sprite('hanami-picnic',[
+    shape(2,6,15,11,'#B76679'),...Array.from({length:4},(_,i)=>shape(3+i*3,7,1,9,'#E4B4B6')),...Array.from({length:3},(_,i)=>shape(3,8+i*3,13,1,'#E4B4B6')),shape(6,9,7,5,'#F0D6AF'),shape(7,10,1,3,'#9A7255'),shape(8,10,2,2,'#E0A3B6'),shape(10,10,2,2,'#E9E4CF'),shape(12,10,1,2,'#9FBA81'),shape(4,12,2,2,'#E4CCA0'),shape(12,13,3,2,'#8E926E')
+  ].join(''));
+  const sakuraPetals=sprite('sakura-petals',[
+    ...[[3,3],[12,5],[7,11],[14,14],[4,15]].flatMap(([x,y],i)=>[shape(x,y,2,1,i%2?'#E7A5B1':'#F0BDCC'),shape(x+1,y+1,2,1,'#D88DA5'),shape(x+2,y,1,1,'#F6D8CC')])
+  ].join(''));
+  const matsuriStall=sprite('matsuri-stall',[
+    shape(3,7,2,10,'#7D5D4B'),shape(14,7,2,10,'#7D5D4B'),shape(4,12,11,4,'#A77D54'),shape(4,12,11,1,'#E4B980'),path('M2 7H4V4H6V2H13V4H15V7H17V9H2Z','#A95757'),shape(5,4,3,4,'#E9D5AB'),shape(10,4,3,4,'#E9D5AB'),shape(2,8,15,1,'#7D4643'),shape(7,9,5,3,'#F0CB83'),shape(8,9,1,2,'#8B634D'),shape(2,10,2,3,'#D98567'),shape(15,10,2,3,'#D98567')
+  ].join(''));
+  const matsuriLantern=sprite('matsuri-lantern',[
+    shape(2,1,1,17,'#7D5D4B'),shape(16,1,1,17,'#7D5D4B'),shape(3,3,13,1,'#A58261'),...[[4,5],[9,5],[13,5]].flatMap(([x,y],i)=>[shape(x,y,3,1,'#A1504B'),shape(x,y+1,3,4,i===1?'#E9C583':'#D67B6B'),shape(x+1,y+2,1,3,'#F5CD9A'),shape(x,y+5,3,1,'#874A4A'),shape(x+1,y+6,1,2,'#B68759')])
+  ].join(''));
+  const uchiwa=sprite('uchiwa',[
+    path('M5 2H13V4H16V7H17V10H15V12H12V13H10V17H8V13H5V12H2V10H1V7H3V4H5Z','#609AA1'),path('M5 3H13V5H15V8H16V10H13V12H5V10H3V8H4V5H5Z','#9AD2C9'),shape(8,3,2,9,'#ECE3B8'),shape(5,5,1,5,'#C0E2D0'),shape(12,5,1,5,'#E3E2BD'),shape(8,12,2,5,'#A88451'),shape(5,8,7,1,'#D17B6E')
+  ].join(''));
+  const furin=sprite('furin',[
+    shape(4,2,1,15,'#886650'),shape(4,2,11,1,'#BD9674'),shape(11,3,1,3,'#998575'),path('M9 6H14V7H15V11H13V13H9V12H8V8H9Z','#87C6C8'),shape(10,7,3,1,'#E2EBD6'),shape(11,11,1,3,'#D3C98F'),shape(10,13,3,4,'#E5D4A7'),shape(11,14,1,2,'#CB7F72')
+  ].join(''));
+  const tsukimi=sprite('tsukimi',[
+    shape(2,13,15,3,'#87674E'),shape(4,12,11,1,'#D4B780'),shape(7,10,5,2,'#D4B780'),shape(6,8,2,2,'#F1E3BA'),shape(9,8,2,2,'#EFE3BD'),shape(12,8,2,2,'#E0CE9E'),shape(8,6,2,2,'#F2E6B7'),shape(11,6,2,2,'#F0E0B2'),shape(10,4,2,2,'#F5E8C4'),shape(3,5,1,8,'#A48855'),shape(3,3,2,2,'#D9C58A'),shape(15,4,1,9,'#A48855'),shape(14,2,2,3,'#E0C892')
+  ].join(''));
+  const harvest=sprite('harvest',[
+    shape(3,9,13,7,'#805E43'),shape(3,10,13,1,'#C19560'),shape(4,13,11,1,'#C19560'),shape(4,9,11,1,'#D5AC71'),...[[5,6],[9,4],[12,6]].flatMap(([x,y],i)=>[shape(x,y,4,4,['#CF8D52','#DFA765','#C17A4C'][i]),shape(x+1,y-1,1,1,'#7F9460'),shape(x+1,y+1,2,2,'#E5BD7C')]),shape(4,15,11,1,'#5D4D3B')
+  ].join(''));
+  const torii=sprite('autumn-torii',[
+    shape(4,5,2,12,'#9A5249'),shape(13,5,2,12,'#9A5249'),shape(5,6,1,9,'#D48065'),shape(14,6,1,9,'#D48065'),path('M1 2H4V3H15V2H18V5H1Z','#C77259'),shape(3,6,13,2,'#CE8063'),shape(8,5,3,4,'#E1B17B'),shape(8,6,3,1,'#875E49'),shape(3,15,4,2,'#66685B'),shape(12,15,4,2,'#66685B')
+  ].join(''));
+  const mapleLeaves=sprite('maple-leaves',[
+    ...[[3,3],[10,4],[6,11],[13,13]].flatMap(([x,y],i)=>[path(`M${x+1} ${y}h1v1h2v1h-1v2h-3v-2h-1v-1h2Z`,['#C17B55','#E4AB6B','#BA6254','#DA9360'][i]),shape(x+1,y+4,1,1,'#9C724E')])
+  ].join(''));
+  return pine+snowman+snowLantern+kadomatsu+hanamiLantern+hanamiPicnic+sakuraPetals+matsuriStall+matsuriLantern+uchiwa+furin+tsukimi+harvest+torii+mapleLeaves;
+
 }
 // Each station uses a 42px detail grid rendered into exactly one 21px day cell.
 const station = (id,body) => sprite(`station-${id}`,body,42);

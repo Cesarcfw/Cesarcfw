@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { demoSnapshot, githubSnapshot } from './scripts/data.ts';
 import { cellSize, seasons, railwayCalendar, seededRandom, createNetwork, simulateTrain } from './scripts/railway-network.mjs';
-import { palette, railwaySymbols, renderStationPreview, renderTrainPreview } from './scripts/railway-art.mjs';
+import { palette, seasonalScenery, railwaySymbols, renderStationPreview, renderTrainPreview } from './scripts/railway-art.mjs';
 import { buildConsistTimeline } from './scripts/railway-train.mjs';
 
 export { railwayCalendar } from './scripts/railway-network.mjs';
@@ -12,7 +12,7 @@ const width=1200,height=261;
 const grid={x:61,y:64};
 const monthLabels=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 const seasonLabel={winter:'Inverno',spring:'Primavera',summer:'Verão',autumn:'Outono'};
-const inactiveTints={winter:[.018,.04,.072],spring:[.065,.025,.05],summer:[.025,.055,.029],autumn:[.07,.046,.02]};
+const inactiveTints={winter:[.012,.048,.095],spring:[.090,.025,.061],summer:[.025,.077,.035],autumn:[.095,.059,.019]};
 const f=n=>Number(n.toFixed(4));
 const position=node=>[grid.x+node.column*cellSize,grid.y+node.row*cellSize];
 const center=node=>{const [x,y]=position(node);return [x+cellSize/2,y+cellSize/2];};
@@ -23,16 +23,26 @@ export function prepareRailway(snapshot) {
   const network=createNetwork(weeks,random);
   const simulation=simulateTrain(network,random);
   const decorations=new Map();
+  // Cycle shuffled seasonal objects so each festival and landscape motif has a chance to appear.
+  const sceneryBags=new Map();
+  function nextScenery(season,location) {
+    const key=`${season}-${location}`;
+    let items=sceneryBags.get(key);
+    if(!items?.length) {
+      items=seasonalScenery[season][location].map(item=>({item,order:random()})).sort((a,b)=>a.order-b.order).map(entry=>entry.item);
+      sceneryBags.set(key,items);
+    }
+    return items.pop();
+  }
   for(const node of network.nodes.values()) {
     if(network.stationIds.has(node.id))continue;
     const track=network.graph.get(node.id).size>0;
     if(track) {
-      if(random()<.26)decorations.set(node.id,node.count===0?'dead-tree':'tree');
+      if(random()<.3)decorations.set(node.id,nextScenery(node.season,'track'));
       continue;
     }
-    if(random()>.88)continue;
-    const options=node.count===0?['dead-tree','dead-scrub','dead-field','rocks']:{winter:['tree','snow','rocks','pond'],spring:['tree','garden','garden','shrub','pond'],summer:['oak','shrub','crops','crops','pond','garden'],autumn:['tree','crops','shrub','rocks','garden']}[node.season];
-    decorations.set(node.id,options[Math.floor(random()*options.length)]);
+    if(random()>.92)continue;
+    decorations.set(node.id,nextScenery(node.season,'field'));
   }
   return {weeks,network,simulation,decorations};
 }
@@ -119,7 +129,7 @@ export function renderRailway(snapshot,prepared,mode='dark') {
   const status=snapshot.demo?'PRÉVIA · DEMO':'@Cesarcfw';
   const inactiveDefinitions=seasons.map(season=>{
     const [red,green,blue]=inactiveTints[season];
-    return `<filter id="inactive-${season}" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope=".91" intercept="${red}"/><feFuncG type="linear" slope=".91" intercept="${green}"/><feFuncB type="linear" slope=".91" intercept="${blue}"/></feComponentTransfer></filter><clipPath id="inactive-cells-${season}">${inactiveClips[season].join('')}</clipPath>`;
+    return `<filter id="inactive-${season}" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values=".36"/><feComponentTransfer><feFuncR type="linear" slope=".92" intercept="${red}"/><feFuncG type="linear" slope=".92" intercept="${green}"/><feFuncB type="linear" slope=".92" intercept="${blue}"/></feComponentTransfer></filter><clipPath id="inactive-cells-${season}">${inactiveClips[season].join('')}</clipPath>`;
   }).join('');
   const tintedRails=seasons.map(season=>`<use href="#rail-art" xlink:href="#rail-art" clip-path="url(#inactive-cells-${season})" filter="url(#inactive-${season})"/>`).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc">

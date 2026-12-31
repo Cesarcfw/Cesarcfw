@@ -4,6 +4,7 @@ import { demoSnapshot } from './data.ts';
 import { seasonOf, railwayCalendar, findRoute, seededRandom } from './railway-network.mjs';
 import { prepareRailway, renderRailway } from '../pixel-railway.mjs';
 import { buildConsistTimeline } from './railway-train.mjs';
+import { seasonalScenery } from './railway-art.mjs';
 
 const demo=demoSnapshot();
 function snapshot(map) {return {...demo,days:demo.days.map(map)};}
@@ -14,7 +15,7 @@ function checkMap(data) {
   assert(weeks.every(week=>week.length<=7));
   assert(network.stations.every(day=>day.count>0));
   assert([...prepared.decorations.keys()].every(id=>!network.stationIds.has(id)));
-  assert([...prepared.decorations].filter(([id])=>network.nodes.get(id).count===0).every(([,kind])=>kind.startsWith('dead-')||kind==='rocks'));
+  assert([...prepared.decorations].every(([id,kind])=>seasonalScenery[network.nodes.get(id).season][network.graph.get(id).size?'track':'field'].includes(kind)));
   assert([...network.nodes.values()].filter(day=>day.level===4).every(day=>network.stationIds.has(day.id)));
   for(const {a,b} of network.edges) {
     const left=network.nodes.get(a), right=network.nodes.get(b);
@@ -133,10 +134,20 @@ test('inactive cells preserve muted seasonal hues in both themes',()=>{
       if(muted.has(season))assert.equal(muted.get(season),color);
       muted.set(season,color);
       const rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16));
-      assert(Math.max(...rgb)-Math.min(...rgb)<=24);
-      assert(Math.max(...rgb)-Math.min(...rgb)>0);
+      assert(Math.max(...rgb)-Math.min(...rgb)<=48);
+      assert(Math.max(...rgb)-Math.min(...rgb)>10);
     }
     assert.equal(muted.size,4);assert.equal(new Set(muted.values()).size,4);
     for(const season of muted.keys())assert(svg.includes(`id="inactive-${season}"`));
   }
+});
+
+
+test('seasonal scenery includes festive motifs and stays outside station cells',()=>{
+  const prepared=prepareRailway(demo);
+  const svg=renderRailway(demo,prepared);
+  const kinds=new Set(prepared.decorations.values());
+  assert(kinds.size>=18);
+  for(const kind of ['kadomatsu','hanami-lantern','matsuri-stall','tsukimi'])assert(svg.includes(`id="${kind}"`));
+  for(const [id,kind] of prepared.decorations)assert(!prepared.network.stationIds.has(id)&&!!kind);
 });
