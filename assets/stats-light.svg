@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="495" height="230" viewBox="0 0 495 230" fill="none" role="img" aria-labelledby="stats-title stats-desc">
   <title id="stats-title">Estatísticas do GitHub — @Cesarcfw</title>
-  <desc id="stats-desc">Dados demonstrativos. Commits: 1.284, contribuições: 1.522, pull requests: 86, issues: 42, estrelas: 64, repositórios públicos: 28, repositórios com commits: 12.</desc>
+  <desc id="stats-desc">Commits: 208, contribuições: 616, pull requests: 48, issues: 1, estrelas: 1, repositórios públicos: 10, repositórios com commits: 9.</desc>
   <style>
     :root {
         --bg-card: #FFFFFF;
@@ -48,7 +48,7 @@
     <rect x="5" y="6" width="3" height="8" rx="1" class="px-pri"/>
     <rect x="10" y="0" width="3" height="14" rx="1" class="px-ter"/>
     <text x="22" y="13" class="title">Estatísticas do GitHub</text>
-    <text x="455" y="12" text-anchor="end" class="label">PRÉVIA · DEMO</text>
+    <text x="455" y="12" text-anchor="end" class="label">@Cesarcfw</text>
   </g>
   <line x1="20" y1="46" x2="475" y2="46" class="divider"/>
 
@@ -58,7 +58,7 @@
     <rect width="106" height="92" rx="6" class="tile-bg"/>
     <circle cx="16" cy="20" r="3" class="px-pri"/>
     <text x="25" y="24" class="label">Commits</text>
-    <text x="12" y="66" class="value">1.284</text>
+    <text x="12" y="66" class="value">208</text>
   </g>
 
   <!-- Contribuições -->
@@ -66,7 +66,7 @@
     <rect width="106" height="92" rx="6" class="tile-bg"/>
     <polygon points="17,14 13,21 17,21 15,27 21,19 17,19" class="px-ter"/>
     <text x="25" y="24" class="label">Contrib.</text>
-    <text x="12" y="66" class="value">1.522</text>
+    <text x="12" y="66" class="value">616</text>
   </g>
 
   <!-- Pull Requests -->
@@ -74,7 +74,7 @@
     <rect width="106" height="92" rx="6" class="tile-bg"/>
     <rect x="13" y="15" width="6" height="6" rx="1" class="px-pri"/>
     <text x="24" y="24" class="label">Pull Reqs</text>
-    <text x="12" y="66" class="value">86</text>
+    <text x="12" y="66" class="value">48</text>
   </g>
 
   <!-- Issues -->
@@ -82,25 +82,25 @@
     <rect width="107" height="92" rx="6" class="tile-bg"/>
     <circle cx="16" cy="20" r="3.5" fill="none" stroke="var(--primary)" stroke-width="1.5"/>
     <text x="25" y="24" class="label">Issues</text>
-    <text x="12" y="66" class="value">42</text>
+    <text x="12" y="66" class="value">1</text>
   </g>
 
   <!-- Secondary 3 Pills -->
   <g transform="translate(20, 166)">
     <rect width="144" height="38" rx="4" class="pill-bg"/>
     <text x="12" y="23" class="label">Estrelas</text>
-    <text x="132" y="24" text-anchor="end" class="pill-star">64</text>
+    <text x="132" y="24" text-anchor="end" class="pill-star">1</text>
   </g>
 
   <g transform="translate(175, 166)">
     <rect width="145" height="38" rx="4" class="pill-bg"/>
     <text x="8" y="23" class="label" style="font-size:10px">Repos públicos</text>
-    <text x="133" y="24" text-anchor="end" class="pill-val">28</text>
+    <text x="133" y="24" text-anchor="end" class="pill-val">10</text>
   </g>
 
   <g transform="translate(331, 166)">
     <rect width="144" height="38" rx="4" class="pill-bg"/>
     <text x="8" y="23" class="label" style="font-size:10px">Repos c/ commits</text>
-    <text x="132" y="24" text-anchor="end" class="pill-val">12</text>
+    <text x="132" y="24" text-anchor="end" class="pill-val">9</text>
   </g>
 </svg>
