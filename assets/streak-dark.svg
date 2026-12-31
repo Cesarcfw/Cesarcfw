@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" fill="none" role="img" aria-labelledby="streak-title streak-desc">
   <title id="streak-title">Sequência de Contribuições — @Cesarcfw</title>
-  <desc id="streak-desc">Total 617, sequência atual 1 dias, maior sequência 5 dias.</desc>
+  <desc id="streak-desc">Total 621, sequência atual 1 dias, maior sequência 5 dias.</desc>
   <style>
     :root {
       --bg-card: #1A1C1F;
@@ -61,7 +61,7 @@
   <g transform="translate(20, 62)">
     <rect width="144" height="110" rx="6" class="tile-bg"/>
     <text x="72" y="24" text-anchor="middle" class="label">Total</text>
-    <text x="72" y="66" text-anchor="middle" class="num">617</text>
+    <text x="72" y="66" text-anchor="middle" class="num">621</text>
     <text x="72" y="92" text-anchor="middle" class="label">Últimos 365 dias</text>
   </g>
 
