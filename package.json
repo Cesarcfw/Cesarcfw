@@ -1,0 +1,13 @@
+{
+  "name": "orbital-developer-readme",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "demo": "node scripts/generate.ts --demo",
+    "generate": "node scripts/generate.ts",
+    "preview": "node scripts/preview-readme.mjs"
+  }
+}

@@ -1,0 +1,41 @@
+name: Atualizar cards Orbital Developer
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 */6 * * *'
+  push:
+    branches: [main, orbital-developer]
+    paths:
+      - 'scripts/**'
+      - 'templates/**'
+      - 'pixel-railway.mjs'
+      - 'package.json'
+      - '.github/workflows/orbital.yml'
+permissions:
+  contents: write
+concurrency:
+  group: orbital-readme-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validar simulador ferroviário
+        run: node --test scripts/railway.test.mjs
+      - name: Consultar GitHub e gerar SVGs
+        env:
+          ORBITAL_GITHUB_TOKEN: ${{ secrets.ORBITAL_GITHUB_TOKEN || secrets.GH_PAT || github.token }}
+        run: npm run generate
+      - name: Atualizar arquivos gerados
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/stats-*.svg assets/langs-*.svg assets/streak-*.svg assets/railway-*.svg
+          if ! git diff --cached --quiet; then
+            git commit -m 'Atualiza cards Orbital Developer'
+            git push
+          fi

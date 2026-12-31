@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="230" viewBox="0 0 495 230" fill="none" role="img" aria-labelledby="lang-title lang-desc">
+  <title id="lang-title">Linguagens Mais Usadas — @Cesarcfw</title>
+  <desc id="lang-desc">Dados demonstrativos. Distribuição por bytes de linguagens nos repositórios públicos próprios sem forks.</desc>
+  <style>
+    :root {
+        --bg-card: #FFFFFF;
+        --bg-tile: #F3F3F8;
+        --border: #C2C7D0;
+        --text-main: #1A1C1F;
+        --text-muted: #42474F;
+        --primary: #0F426F;
+        --tertiary: #745202;
+      }
+
+    .card-bg { fill: var(--bg-card); stroke: var(--border); stroke-width: 1; }
+    .tile-bg { fill: var(--bg-tile); stroke: var(--border); stroke-width: 1; }
+    .divider { stroke: var(--border); stroke-width: 1; }
+    .title { font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 16px; font-weight: 700; fill: var(--text-main); }
+    .label { font-family: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 500; fill: var(--text-muted); }
+    .lang-name { font-family: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 600; fill: var(--text-main); }
+    .px-pri { fill: var(--primary); }
+    .px-ter { fill: var(--tertiary); }
+
+    text { font-variant-numeric: tabular-nums; }
+  </style>
+
+  <!-- Card Container -->
+  <rect x="0.5" y="0.5" width="494" height="229" rx="8" class="card-bg"/>
+
+  <!-- Pixel Art Corner Brackets -->
+  <g shape-rendering="crispEdges">
+    <rect x="8" y="8" width="8" height="2" class="px-pri"/>
+    <rect x="8" y="10" width="2" height="6" class="px-pri"/>
+    <rect x="12" y="12" width="2" height="2" class="px-ter"/>
+
+    <rect x="479" y="220" width="8" height="2" class="px-pri"/>
+    <rect x="485" y="214" width="2" height="6" class="px-pri"/>
+    <rect x="481" y="216" width="2" height="2" class="px-ter"/>
+  </g>
+
+  <!-- Header -->
+  <g transform="translate(20, 22)">
+    <text x="0" y="13" class="label" style="fill: var(--primary); font-weight: 700;">&lt;/&gt;</text>
+    <text x="28" y="13" class="title">Linguagens Mais Usadas</text>
+    <text x="455" y="12" text-anchor="end" class="label">PRÉVIA · DEMO</text>
+  </g>
+  <line x1="20" y1="46" x2="475" y2="46" class="divider"/>
+
+  <g transform="translate(20 62)"><clipPath id="bar-clip"><rect width="455" height="12" rx="4"/></clipPath><g clip-path="url(#bar-clip)"><rect x="0.000" width="191.555" height="12" fill="#3178C6"/><rect x="191.555" width="122.850" height="12" fill="#F7DF1E"/><rect x="314.405" width="69.160" height="12" fill="#4FC08D"/><rect x="383.565" width="39.130" height="12" fill="#3776AB"/><rect x="422.695" width="32.305" height="12" fill="#4479A1"/></g></g>
+<g transform="translate(20,88)"><title>TypeScript</title><rect width="145" height="48" rx="4" class="tile-bg"/><rect x="10" y="10" width="9" height="9" rx="2" fill="#3178C6"/><text x="25" y="18" class="lang-name">TypeScript</text><text x="135" y="36" text-anchor="end" class="label">42,1%</text></g>
+<g transform="translate(175,88)"><title>JavaScript</title><rect width="145" height="48" rx="4" class="tile-bg"/><rect x="10" y="10" width="9" height="9" rx="2" fill="#F7DF1E"/><text x="25" y="18" class="lang-name">JavaScript</text><text x="135" y="36" text-anchor="end" class="label">27,0%</text></g>
+<g transform="translate(330,88)"><title>Vue</title><rect width="145" height="48" rx="4" class="tile-bg"/><rect x="10" y="10" width="9" height="9" rx="2" fill="#4FC08D"/><text x="25" y="18" class="lang-name">Vue</text><text x="135" y="36" text-anchor="end" class="label">15,2%</text></g>
+<g transform="translate(20,144)"><title>Python</title><rect width="145" height="48" rx="4" class="tile-bg"/><rect x="10" y="10" width="9" height="9" rx="2" fill="#3776AB"/><text x="25" y="18" class="lang-name">Python</text><text x="135" y="36" text-anchor="end" class="label">8,6%</text></g>
+<g transform="translate(175,144)"><title>SQL</title><rect width="145" height="48" rx="4" class="tile-bg"/><rect x="10" y="10" width="9" height="9" rx="2" fill="#4479A1"/><text x="25" y="18" class="lang-name">SQL</text><text x="135" y="36" text-anchor="end" class="label">7,1%</text></g>
+</svg>

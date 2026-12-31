@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="230" viewBox="0 0 495 230" fill="none" role="img" aria-labelledby="lang-title lang-desc">
+  <title id="lang-title">Linguagens Mais Usadas — @Cesarcfw</title>
+  <desc id="lang-desc">{{description}}</desc>
+  <style>
+    :root {
+      --bg-card: #1A1C1F;
+      --bg-tile: #1E2023;
+      --border: #42474F;
+      --text-main: #E2E2E6;
+      --text-muted: #C2C7D0;
+      --primary: #A0CAFE;
+      --tertiary: #EEBF6B;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg-card: #FFFFFF;
+        --bg-tile: #F3F3F8;
+        --border: #C2C7D0;
+        --text-main: #1A1C1F;
+        --text-muted: #42474F;
+        --primary: #0F426F;
+        --tertiary: #745202;
+      }
+    }
+    .card-bg { fill: var(--bg-card); stroke: var(--border); stroke-width: 1; }
+    .tile-bg { fill: var(--bg-tile); stroke: var(--border); stroke-width: 1; }
+    .divider { stroke: var(--border); stroke-width: 1; }
+    .title { font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 16px; font-weight: 700; fill: var(--text-main); }
+    .label { font-family: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 500; fill: var(--text-muted); }
+    .lang-name { font-family: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 600; fill: var(--text-main); }
+    .px-pri { fill: var(--primary); }
+    .px-ter { fill: var(--tertiary); }
+  </style>
+
+  <!-- Card Container -->
+  <rect x="0.5" y="0.5" width="494" height="229" rx="8" class="card-bg"/>
+
+  <!-- Pixel Art Corner Brackets -->
+  <g shape-rendering="crispEdges">
+    <rect x="8" y="8" width="8" height="2" class="px-pri"/>
+    <rect x="8" y="10" width="2" height="6" class="px-pri"/>
+    <rect x="12" y="12" width="2" height="2" class="px-ter"/>
+
+    <rect x="479" y="220" width="8" height="2" class="px-pri"/>
+    <rect x="485" y="214" width="2" height="6" class="px-pri"/>
+    <rect x="481" y="216" width="2" height="2" class="px-ter"/>
+  </g>
+
+  <!-- Header -->
+  <g transform="translate(20, 22)">
+    <text x="0" y="13" class="label" style="fill: var(--primary); font-weight: 700;">&lt;/&gt;</text>
+    <text x="28" y="13" class="title">Linguagens Mais Usadas</text>
+    <text x="455" y="12" text-anchor="end" class="label">{{status}}</text>
+  </g>
+  <line x1="20" y1="46" x2="475" y2="46" class="divider"/>
+
+  {{languages}}
+</svg>

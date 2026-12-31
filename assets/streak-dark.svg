@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" fill="none" role="img" aria-labelledby="streak-title streak-desc">
+  <title id="streak-title">Sequência de Contribuições — @Cesarcfw</title>
+  <desc id="streak-desc">Dados demonstrativos. Total 1.522, sequência atual 0 dias, maior sequência 6 dias.</desc>
+  <style>
+    :root {
+      --bg-card: #1A1C1F;
+      --bg-tile: #1E2023;
+      --bg-focus: #0C0E11;
+      --border: #42474F;
+      --text-main: #E2E2E6;
+      --text-muted: #C2C7D0;
+      --primary: #A0CAFE;
+      --tertiary: #EEBF6B;
+    }
+
+    .card-bg { fill: var(--bg-card); stroke: var(--border); stroke-width: 1; }
+    .tile-bg { fill: var(--bg-tile); stroke: var(--border); stroke-width: 1; }
+    .focus-bg { fill: var(--bg-focus); stroke: var(--primary); stroke-width: 1.5; }
+    .divider { stroke: var(--border); stroke-width: 1; }
+    .title { font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 16px; font-weight: 700; fill: var(--text-main); }
+    .label { font-family: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 500; fill: var(--text-muted); }
+    .label-pri { font-family: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; fill: var(--primary); }
+    .num { font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 26px; font-weight: 700; fill: var(--text-main); }
+    .num-ter { font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 30px; font-weight: 700; fill: var(--tertiary); }
+    .px-pri { fill: var(--primary); }
+    .px-ter { fill: var(--tertiary); }
+
+    text { font-variant-numeric: tabular-nums; }
+  </style>
+
+  <!-- Card Container -->
+  <rect x="0.5" y="0.5" width="494" height="194" rx="8" class="card-bg"/>
+
+  <!-- Pixel Art Corner Brackets -->
+  <g shape-rendering="crispEdges">
+    <rect x="8" y="8" width="8" height="2" class="px-pri"/>
+    <rect x="8" y="10" width="2" height="6" class="px-pri"/>
+    <rect x="12" y="12" width="2" height="2" class="px-ter"/>
+
+    <rect x="479" y="185" width="8" height="2" class="px-pri"/>
+    <rect x="485" y="179" width="2" height="6" class="px-pri"/>
+    <rect x="481" y="181" width="2" height="2" class="px-ter"/>
+  </g>
+
+  <!-- Header -->
+  <g transform="translate(20, 22)">
+    <!-- Pixel Flame / Starlight Icon -->
+    <g shape-rendering="crispEdges">
+      <rect x="4" y="1" width="4" height="3" class="px-ter"/>
+      <rect x="2" y="4" width="8" height="6" class="px-ter"/>
+      <rect x="4" y="6" width="4" height="4" class="px-pri"/>
+      <rect x="3" y="10" width="6" height="3" class="px-ter"/>
+    </g>
+    <text x="22" y="13" class="title">Sequência de Contribuições</text>
+    <text x="455" y="12" text-anchor="end" class="label">PRÉVIA · DEMO</text>
+  </g>
+  <line x1="20" y1="46" x2="475" y2="46" class="divider"/>
+
+  <!-- 3 Streak Columns -->
+  <!-- Total -->
+  <g transform="translate(20, 62)">
+    <rect width="144" height="110" rx="6" class="tile-bg"/>
+    <text x="72" y="24" text-anchor="middle" class="label">Total</text>
+    <text x="72" y="66" text-anchor="middle" class="num">1.522</text>
+    <text x="72" y="92" text-anchor="middle" class="label">Últimos 365 dias</text>
+  </g>
+
+  <!-- Current Streak (Focal Point) -->
+  <g transform="translate(175, 62)">
+    <rect width="145" height="110" rx="6" class="focus-bg"/>
+    <!-- Subtle Pixel Orbit Dots -->
+    <g shape-rendering="crispEdges">
+      <rect x="10" y="10" width="2" height="2" class="px-ter"/>
+      <rect x="133" y="10" width="2" height="2" class="px-ter"/>
+    </g>
+    <text x="72.5" y="24" text-anchor="middle" class="label-pri">Sequência Atual</text>
+    <text x="72.5" y="68" text-anchor="middle" class="num-ter">0d</text>
+    <text x="72.5" y="92" text-anchor="middle" class="label">Dias seguidos</text>
+  </g>
+
+  <!-- Longest Streak -->
+  <g transform="translate(331, 62)">
+    <rect width="144" height="110" rx="6" class="tile-bg"/>
+    <text x="72" y="24" text-anchor="middle" class="label">Maior Sequência</text>
+    <text x="72" y="66" text-anchor="middle" class="num">6d</text>
+    <text x="72" y="92" text-anchor="middle" class="label">Recorde</text>
+  </g>
+</svg>
