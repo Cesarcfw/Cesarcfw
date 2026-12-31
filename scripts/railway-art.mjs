@@ -2,17 +2,17 @@
 export const palette = {
  dark: {
    surface:'#14171D', panel:'#0F151D', border:'#364353', text:'#E2E6EE', muted:'#A9B4C6', primary:'#A0CAFE', accent:'#EEBF6B', rail:'#C7C7B9', tie:'#5D4837', trackBed:'#514B39', ballast:'#8C7757',
-   winter:['#383838','#4B788C','#588EAC','#79B8D6','#ACD9EE'],
-   spring:['#383838','#796D83','#A56890','#D284AB','#F3B5D0'],
-   summer:['#383838','#4D8044','#69A552','#86C76D','#B4E79C'],
-   autumn:['#383838','#97703F','#B68B48','#DDA352','#F3D08A']
+   winter:['#353D44','#4B788C','#588EAC','#79B8D6','#ACD9EE'],
+   spring:['#423740','#796D83','#A56890','#D284AB','#F3B5D0'],
+   summer:['#353F38','#4D8044','#69A552','#86C76D','#B4E79C'],
+   autumn:['#433C34','#97703F','#B68B48','#DDA352','#F3D08A']
  },
  light: {
    surface:'#F8FAFD', panel:'#EDF2F9', border:'#B6C2D4', text:'#161B22', muted:'#4A5568', primary:'#0F426F', accent:'#9C5B10', rail:'#5B6263', tie:'#79583C', trackBed:'#C3AD81', ballast:'#D3C098',
-   winter:['#D4D4D4','#B8D8E9','#84B6D7','#4887B1','#245B89'],
-   spring:['#D4D4D4','#EFC2D5','#E799BC','#CB6497','#A43F76'],
-   summer:['#D4D4D4','#A4CB88','#7DBD75','#4B975F','#246B42'],
-   autumn:['#D4D4D4','#F0D0A5','#E9AD6C','#C7813B','#995A25']
+   winter:['#D2D9E0','#B8D8E9','#84B6D7','#4887B1','#245B89'],
+   spring:['#DED2DA','#EFC2D5','#E799BC','#CB6497','#A43F76'],
+   summer:['#D2DCD2','#A4CB88','#7DBD75','#4B975F','#246B42'],
+   autumn:['#DFD7CE','#F0D0A5','#E9AD6C','#C7813B','#995A25']
  }
 };
 const shape = (x,y,w,h,fill) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`;

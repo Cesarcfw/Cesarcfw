@@ -12,6 +12,7 @@ const width=1200,height=261;
 const grid={x:61,y:64};
 const monthLabels=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 const seasonLabel={winter:'Inverno',spring:'Primavera',summer:'Verão',autumn:'Outono'};
+const inactiveTints={winter:[.018,.04,.072],spring:[.065,.025,.05],summer:[.025,.055,.029],autumn:[.07,.046,.02]};
 const f=n=>Number(n.toFixed(4));
 const position=node=>[grid.x+node.column*cellSize,grid.y+node.row*cellSize];
 const center=node=>{const [x,y]=position(node);return [x+cellSize/2,y+cellSize/2];};
@@ -77,7 +78,8 @@ function renderStops(simulation,network,p) {
 export function renderRailway(snapshot,prepared,mode='dark') {
   const p=palette[mode];if(!p)throw new Error('Tema desconhecido.');
   const {weeks,network,simulation,decorations}=prepared;
-  const cells=[], terrain=[], months=[], stations=[], foliage=[], inactiveClips=[];
+  const cells=[], terrain=[], months=[], stations=[], foliage=[];
+  const inactiveClips=Object.fromEntries(seasons.map(season=>[season,[]]));
   let lastMonth='',lastLabelX=-Infinity;
   for(const week of weeks) {
     for(const node of week) {
@@ -90,8 +92,8 @@ export function renderRailway(snapshot,prepared,mode='dark') {
         lastMonth=month;
       }
       cells.push(`<rect class="day" x="${x+.5}" y="${y+.5}" width="20" height="20" rx=".6" fill="${p[node.season][node.level]}" data-date="${node.date}" data-count="${node.count}" data-season="${node.season}" data-level="${node.level}"><title>${node.date} · ${node.count} contribuições · ${seasonLabel[node.season]}</title></rect>`);
-      if(node.count===0)inactiveClips.push(`<rect x="${x}" y="${y}" width="21" height="21"/>`);
-      terrain.push(`<use href="#ground-${node.id%4}" xlink:href="#ground-${node.id%4}" x="${x+1}" y="${y+1}" width="19" height="19" opacity="${node.level>2 ? .50 : 1}"${node.count===0?' filter="url(#inactive-gray)"':''}/>`);
+      if(node.count===0)inactiveClips[node.season].push(`<rect x="${x}" y="${y}" width="21" height="21"/>`);
+      terrain.push(`<use href="#ground-${node.id%4}" xlink:href="#ground-${node.id%4}" x="${x+1}" y="${y+1}" width="19" height="19" opacity="${node.level>2 ? .50 : 1}"${node.count===0?` filter="url(#inactive-${node.season})"`:''}/>`);
       if(network.stationIds.has(node.id)) {
         stations.push(`<svg class="station" data-cell="${node.id}" data-level="${node.level}" x="${x}" y="${y}" width="21" height="21" viewBox="0 0 21 21" overflow="hidden"><title>${node.date} · Estação nível ${node.level}</title><use href="#station-${node.level}" xlink:href="#station-${node.level}" width="21" height="21"/></svg>`);
       } else if(decorations.has(node.id)){
@@ -99,7 +101,7 @@ export function renderRailway(snapshot,prepared,mode='dark') {
         const symbol=kind==='tree'?`tree-${node.season}`:kind;
         const size=track?8:node.level?13:17;
         const inset=track?1:Math.floor((21-size)/2);
-        foliage.push(`<use href="#${symbol}" xlink:href="#${symbol}" x="${x+inset}" y="${y+inset}" width="${size}" height="${size}" opacity="${node.level ? .88 : 1}"${node.count===0?' filter="url(#inactive-gray)"':''}/>`);
+        foliage.push(`<use href="#${symbol}" xlink:href="#${symbol}" x="${x+inset}" y="${y+inset}" width="${size}" height="${size}" opacity="${node.level ? .88 : 1}"${node.count===0?` filter="url(#inactive-${node.season})"`:''}/>`);
       }
     }
   }
@@ -115,10 +117,15 @@ export function renderRailway(snapshot,prepared,mode='dark') {
     return `<g transform="translate(${x} 235)"><text x="0" y="10" class="legend">${seasonLabel[season]}</text>${p[season].map((color,i)=>`<rect x="${74+i*14}" y="0" width="11" height="11" rx="2" fill="${color}"/>`).join('')}</g>`;
   }).join('');
   const status=snapshot.demo?'PRÉVIA · DEMO':'@Cesarcfw';
+  const inactiveDefinitions=seasons.map(season=>{
+    const [red,green,blue]=inactiveTints[season];
+    return `<filter id="inactive-${season}" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope=".91" intercept="${red}"/><feFuncG type="linear" slope=".91" intercept="${green}"/><feFuncB type="linear" slope=".91" intercept="${blue}"/></feComponentTransfer></filter><clipPath id="inactive-cells-${season}">${inactiveClips[season].join('')}</clipPath>`;
+  }).join('');
+  const tintedRails=seasons.map(season=>`<use href="#rail-art" xlink:href="#rail-art" clip-path="url(#inactive-cells-${season})" filter="url(#inactive-${season})"/>`).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc">
   <title id="title">Pixel Railway — @Cesarcfw</title>
   <desc id="desc">${snapshot.demo?'Dados demonstrativos. ':''}Mapa ferroviário com 365 dias, ${sum.toLocaleString('pt-BR')} contribuições e ${network.stations.length} estações. Trilhos conectam os dias, o trem de três carros visita estações de diferentes níveis e as cores refletem as quatro estações do ano no Japão.</desc>
-  <defs>${railwaySymbols()}<filter id="inactive-gray" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/></filter><clipPath id="inactive-cells">${inactiveClips.join('')}</clipPath><path id="rail-network" d="${rails}"/></defs>
+  <defs>${railwaySymbols()}${inactiveDefinitions}<path id="rail-network" d="${rails}"/></defs>
   <style>
     text{font-family:'Space Grotesk','Segoe UI',Arial,sans-serif;fill:${p.text}}
     .mono,.legend{font-family:'Space Mono',Consolas,monospace;font-size:11px;fill:${p.muted}}
@@ -134,7 +141,7 @@ export function renderRailway(snapshot,prepared,mode='dark') {
   <g class="mono">${months.join('')}<text x="29" y="${grid.y+cellSize+14}">Seg</text><text x="29" y="${grid.y+cellSize*3+14}">Qua</text><text x="29" y="${grid.y+cellSize*5+14}">Sex</text></g>
   <g id="calendar">${cells.join('\n')}</g>
   <g id="ground-texture" shape-rendering="crispEdges">${terrain.join('\n')}</g>
-  <g id="railways" stroke-linejoin="round" stroke-linecap="round" fill="none"><g id="rail-art"><use href="#rail-network" xlink:href="#rail-network" stroke="${p.ballast}" stroke-width="8"/><use href="#rail-network" xlink:href="#rail-network" stroke="${p.trackBed}" stroke-width="6.5"/><use href="#rail-network" xlink:href="#rail-network" stroke="${p.tie}" stroke-width="5.3" stroke-dasharray="1.6 2.4" stroke-linecap="butt"/><use href="#rail-network" xlink:href="#rail-network" stroke="${p.rail}" stroke-width="3.5"/><use href="#rail-network" xlink:href="#rail-network" stroke="${p.trackBed}" stroke-width="1.65"/></g><use href="#rail-art" xlink:href="#rail-art" clip-path="url(#inactive-cells)" filter="url(#inactive-gray)"/></g>
+  <g id="railways" stroke-linejoin="round" stroke-linecap="round" fill="none"><g id="rail-art"><use href="#rail-network" xlink:href="#rail-network" stroke="${p.ballast}" stroke-width="8"/><use href="#rail-network" xlink:href="#rail-network" stroke="${p.trackBed}" stroke-width="6.5"/><use href="#rail-network" xlink:href="#rail-network" stroke="${p.tie}" stroke-width="5.3" stroke-dasharray="1.6 2.4" stroke-linecap="butt"/><use href="#rail-network" xlink:href="#rail-network" stroke="${p.rail}" stroke-width="3.5"/><use href="#rail-network" xlink:href="#rail-network" stroke="${p.trackBed}" stroke-width="1.65"/></g>${tintedRails}</g>
   <g id="vegetation">${foliage.join('\n')}</g>
   <g id="stations">${stations.join('\n')}</g>
   <g id="events">${renderStops(simulation,network,p)}</g>

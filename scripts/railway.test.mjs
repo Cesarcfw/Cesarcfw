@@ -121,3 +121,22 @@ test('three cars follow rail segments and turn back without swapping physical po
     }
   }
 });
+
+
+test('inactive cells preserve muted seasonal hues in both themes',()=>{
+  const prepared=prepareRailway(demo);
+  for(const mode of ['dark','light']){
+    const svg=renderRailway(demo,prepared,mode);
+    const muted=new Map();
+    for(const match of svg.matchAll(/fill="(#[0-9A-Fa-f]{6})" data-date="[^"]+" data-count="0" data-season="([^"]+)" data-level="0"/g)){
+      const [_,color,season]=match;
+      if(muted.has(season))assert.equal(muted.get(season),color);
+      muted.set(season,color);
+      const rgb=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16));
+      assert(Math.max(...rgb)-Math.min(...rgb)<=24);
+      assert(Math.max(...rgb)-Math.min(...rgb)>0);
+    }
+    assert.equal(muted.size,4);assert.equal(new Set(muted.values()).size,4);
+    for(const season of muted.keys())assert(svg.includes(`id="inactive-${season}"`));
+  }
+});
