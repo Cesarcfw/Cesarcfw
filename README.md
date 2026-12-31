@@ -5,7 +5,7 @@
 <h1 align="center">César Maluf</h1>
 <p align="center">
   <strong>Backend &amp; Full-Stack Developer</strong><br />
-  <sub>Estudante do último semestre de Ciência da Computação · Experiência prática desde 2024</sub>
+  <sub>Graduação concluída em Ciência da Computação · Experiência prática desde 2024</sub>
 </p>
 
 <p align="center">
@@ -32,7 +32,7 @@
     <td valign="top">
       <h3>Sobre e Principais Áreas</h3>
       <p>
-        Estudante do último semestre de <strong>Ciência da Computação</strong>, com experiência prática em desenvolvimento de software desde 2024. Projeto e mantenho sistemas completos do servidor ao cliente, com foco em legibilidade, confiabilidade e automação de fluxos reais.
+        Formado em <strong>Ciência da Computação</strong>, com experiência prática em desenvolvimento de software desde 2024. Projeto e mantenho sistemas completos do servidor ao cliente, com foco em legibilidade, confiabilidade e automação de fluxos reais.
       </p>
       <ul>
         <li>Desenvolvimento backend e full-stack</li>
