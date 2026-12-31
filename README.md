@@ -55,7 +55,7 @@
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/Cesarcfw/portifolio">
-        <img src="./assets/project_portfolio_preview.png" alt="Personal Portfolio" width="100%" />
+        <img src="./assets/project_portfolio_screenshot.png" alt="Personal Portfolio" width="100%" />
       </a>
       <h3>Personal Portfolio</h3>
       <p>
@@ -68,7 +68,7 @@
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/Cesarcfw/tcc-maquete-app">
-        <img src="./assets/project_samahi_preview.png" alt="SAMAHI" width="100%" />
+        <img src="./assets/project_samahi_screenshot.png" alt="SAMAHI" width="100%" />
       </a>
       <h3>SAMAHI (TCC)</h3>
       <p>
