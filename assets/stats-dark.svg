@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="495" height="230" viewBox="0 0 495 230" fill="none" role="img" aria-labelledby="stats-title stats-desc">
   <title id="stats-title">Estatísticas do GitHub — @Cesarcfw</title>
-  <desc id="stats-desc">Commits: 214, contribuições: 622, pull requests: 48, issues: 1, estrelas: 1, repositórios públicos: 10, repositórios com commits: 9.</desc>
+  <desc id="stats-desc">Commits: 214, contribuições: 622, pull requests: 48, issues: 1, estrelas: 2, repositórios públicos: 10, repositórios com commits: 9.</desc>
   <style>
     :root {
       --bg-card: #1A1C1F;
@@ -89,7 +89,7 @@
   <g transform="translate(20, 166)">
     <rect width="144" height="38" rx="4" class="pill-bg"/>
     <text x="12" y="23" class="label">Estrelas</text>
-    <text x="132" y="24" text-anchor="end" class="pill-star">1</text>
+    <text x="132" y="24" text-anchor="end" class="pill-star">2</text>
   </g>
 
   <g transform="translate(175, 166)">
